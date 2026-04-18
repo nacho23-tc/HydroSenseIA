@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "HydroSense IA",
+    "slug": "hydrosense-ia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#F7FBFF"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F7FBFF"
+      }
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}

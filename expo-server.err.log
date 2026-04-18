@@ -1,0 +1,6 @@
+The following packages should be updated for best compatibility with the installed expo version:
+  expo-image-picker@15.0.7 - expected version: ~15.1.0
+Your project may not work correctly until you install the expected versions of the packages.
+Error: UNKNOWN: unknown error, lstat 'C:\Users\nacho\Documents\HydroSenseIA\node_modules\.expo-image-picker-o0vG6eqX\android\src\main\java\?\C:\Users\nacho\Documents\HydroSenseIA\node_modules\.expo-image-picker-o0vG6eqX\android\src\main\java'
+    at Object.lstat (node:internal/fs/promises:1027:18)
+    at NodeWatcher._processChange (C:\Users\nacho\Documents\HydroSenseIA\node_modules\metro-file-map\src\watchers\NodeWatcher.js:166:20)

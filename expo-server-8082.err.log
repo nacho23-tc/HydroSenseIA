@@ -1,0 +1,16 @@
+node:internal/fs/promises:1027
+  const result = await PromisePrototypeThen(
+                 ^
+
+Error: UNKNOWN: unknown error, lstat 'C:\Users\nacho\Documents\HydroSenseIA\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\glyphmaps\?\C:\Users\nacho\Documents\HydroSenseIA\node_modules\@expo\vector-icons\build\vendor\react-native-vector-icons\glyphmaps'
+    at Object.lstat (node:internal/fs/promises:1027:18)
+    at NodeWatcher._processChange (C:\Users\nacho\Documents\HydroSenseIA\node_modules\metro-file-map\src\watchers\NodeWatcher.js:166:20)
+Emitted 'error' event on NodeWatcher instance at:
+    at C:\Users\nacho\Documents\HydroSenseIA\node_modules\metro-file-map\src\watchers\NodeWatcher.js:157:14 {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'lstat',
+  path: 'C:\\Users\\nacho\\Documents\\HydroSenseIA\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\glyphmaps\\?\\C:\\Users\\nacho\\Documents\\HydroSenseIA\\node_modules\\@expo\\vector-icons\\build\\vendor\\react-native-vector-icons\\glyphmaps'
+}
+
+Node.js v22.14.0
