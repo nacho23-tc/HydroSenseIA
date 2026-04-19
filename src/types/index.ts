@@ -51,6 +51,8 @@ export interface AIScanResult {
   agronomicRecommendation?: string;
   factors?: AIScanFactor[];
   imageUri?: string;
+  analysisMode?: "backend" | "local";
+  analysisSource?: string;
   createdAt: string;
 }
 

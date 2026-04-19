@@ -1,0 +1,24 @@
+[
+  {
+    "image": "samples/lettuce_leaf_01.jpg",
+    "diagnosis": "Healthy",
+    "confidence": 0.93,
+    "factors": [
+      { "label": "Leaf color", "value": "Uniform green", "confidence": 0.91 },
+      { "label": "Turgor", "value": "Firm posture", "confidence": 0.89 },
+      { "label": "Spots", "value": "No severe spotting", "confidence": 0.94 }
+    ],
+    "recommendation": "Maintain nutrient balance and continue monitoring."
+  },
+  {
+    "image": "samples/tomato_leaf_02.jpg",
+    "diagnosis": "Needs attention",
+    "confidence": 0.84,
+    "factors": [
+      { "label": "Leaf color", "value": "Irregular tone", "confidence": 0.82 },
+      { "label": "Spots", "value": "Visible marks", "confidence": 0.78 },
+      { "label": "Water stress probability", "value": "Moderate", "confidence": 0.73 }
+    ],
+    "recommendation": "Check pH, EC and leaf surface. Repeat analysis after corrective action."
+  }
+]
