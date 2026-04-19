@@ -127,7 +127,7 @@ export function HydroSenseProvider({ children }: { children: ReactNode }) {
         setDemoIssueActive(session.demoIssueActive);
         setEvents(session.irrigationEvents);
         setLanguage(session.language ?? "en");
-        setLiveSimulationEnabled(session.liveSimulationEnabled ?? true);
+        setLiveSimulationEnabled(true);
         setMaintenanceTasks(session.maintenanceTasks ?? initialMaintenanceTasks);
         setReadings(session.readings);
         setScans(session.plantScans);
@@ -233,7 +233,7 @@ export function HydroSenseProvider({ children }: { children: ReactNode }) {
 
     setActiveScenarioId(scenario.id);
     setDemoIssueActive(scenario.id !== "stable");
-    setLiveSimulationEnabled(false);
+    setLiveSimulationEnabled(true);
     setReadings(
       base.map((reading) => {
         const value = scenario.readings[reading.id] ?? reading.value;

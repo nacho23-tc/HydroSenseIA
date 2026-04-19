@@ -1,6 +1,9 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Platform } from "react-native";
+import { ReactNode, useState } from "react";
+import { Platform, StyleSheet, View } from "react-native";
+import { AIAssistantModal } from "../components/AIAssistantModal";
+import { FloatingAssistantButton } from "../components/FloatingAssistantButton";
 import { theme } from "../constants/theme";
 import { HydroSenseProvider, useHydroSense } from "../context/HydroSenseContext";
 import { t } from "../i18n/translations";
@@ -37,29 +40,58 @@ export function AppNavigator({ user, onLogout }: Props) {
 
 function AppTabs({ user, onLogout }: Props) {
   const { language } = useHydroSense();
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
   return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerShown: false,
-        tabBarLabel: route.name === "More" ? (language === "es" ? "Mas" : "More") : t(language, route.name.toLowerCase()),
-        tabBarActiveTintColor: theme.colors.primary,
-        tabBarInactiveTintColor: theme.colors.muted,
-        tabBarLabelStyle: { fontSize: 11, fontWeight: "700" },
-        tabBarStyle: {
-          height: Platform.OS === "ios" ? 86 : 68,
-          paddingTop: 8,
-          paddingBottom: Platform.OS === "ios" ? 24 : 10,
-          borderTopColor: theme.colors.border
-        },
-        tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name={icons[route.name]} color={color} size={size} />
-      })}
-    >
-      <Tab.Screen name="Dashboard">{() => <DashboardScreen user={user} />}</Tab.Screen>
-      <Tab.Screen name="Monitoring" component={MonitoringScreen} />
-      <Tab.Screen name="Irrigation" component={IrrigationScreen} />
-      <Tab.Screen name="Scan" component={PlantScanScreen} />
-      <Tab.Screen name="More">{() => <MoreNavigator user={user} onLogout={onLogout} />}</Tab.Screen>
-    </Tab.Navigator>
+    <>
+      <Tab.Navigator
+        screenOptions={({ route }) => ({
+          headerShown: false,
+          tabBarLabel: route.name === "More" ? (language === "es" ? "Mas" : "More") : t(language, route.name.toLowerCase()),
+          tabBarActiveTintColor: theme.colors.primary,
+          tabBarInactiveTintColor: theme.colors.muted,
+          tabBarLabelStyle: { fontSize: 11, fontWeight: "700" },
+          tabBarStyle: {
+            height: Platform.OS === "ios" ? 86 : 68,
+            paddingTop: 8,
+            paddingBottom: Platform.OS === "ios" ? 24 : 10,
+            borderTopColor: theme.colors.border
+          },
+          tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name={icons[route.name]} color={color} size={size} />
+        })}
+      >
+        <Tab.Screen name="Dashboard">{() => <AssistantOverlay onOpenAssistant={() => setAssistantOpen(true)}><DashboardScreen user={user} /></AssistantOverlay>}</Tab.Screen>
+        <Tab.Screen name="Monitoring">{() => <AssistantOverlay onOpenAssistant={() => setAssistantOpen(true)}><MonitoringScreen /></AssistantOverlay>}</Tab.Screen>
+        <Tab.Screen name="Irrigation">{() => <AssistantOverlay onOpenAssistant={() => setAssistantOpen(true)}><IrrigationScreen /></AssistantOverlay>}</Tab.Screen>
+        <Tab.Screen name="Scan">{() => <AssistantOverlay onOpenAssistant={() => setAssistantOpen(true)}><PlantScanScreen /></AssistantOverlay>}</Tab.Screen>
+        <Tab.Screen
+          name="More"
+          listeners={({ navigation }) => ({
+            tabPress: (event) => {
+              event.preventDefault();
+              navigation.navigate("More", { screen: "MoreMenu" });
+            }
+          })}
+        >
+          {() => <MoreNavigator user={user} onLogout={onLogout} />}
+        </Tab.Screen>
+      </Tab.Navigator>
+      <AIAssistantModal visible={assistantOpen} onClose={() => setAssistantOpen(false)} />
+    </>
   );
 }
+
+function AssistantOverlay({ children, onOpenAssistant }: { children: ReactNode; onOpenAssistant: () => void }) {
+  return (
+    <View style={styles.overlayContainer}>
+      {children}
+      <FloatingAssistantButton onPress={onOpenAssistant} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  overlayContainer: {
+    flex: 1
+  }
+});

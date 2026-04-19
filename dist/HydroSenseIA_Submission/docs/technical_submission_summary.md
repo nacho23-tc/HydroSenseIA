@@ -22,7 +22,8 @@ Main features:
 - real-time sensor dashboard
 - irrigation control
 - AI plant scan workflow
-- AI assistant chatbot
+- floating AI assistant chatbot
+- optional Ollama local AI integration
 - crop profiles for corn, lettuce and tomato
 - maintenance checklist
 - device/controller connection screen
@@ -79,13 +80,47 @@ Endpoint:
 
 ```text
 POST /ai/analyze-plant
+POST /ai/chat
 ```
+
+The plant analysis endpoint receives an uploaded plant image and returns a
+diagnosis, confidence score, recommendation and detected signals. The chat
+endpoint works as a proxy between the mobile/web app and Ollama, which avoids
+browser CORS issues during Expo Web demos.
+
+## Local AI Assistant
+
+The app includes an AI assistant available from a floating pop-up button. The
+assistant receives current HydroSense context:
+
+- active crop
+- growth stage
+- latest sensor readings
+- active recommendations
+- irrigation and plant-health context
+
+If Ollama is running locally, the assistant uses:
+
+```text
+llama3.2
+```
+
+If Ollama is unavailable, the app automatically falls back to the built-in
+HydroSense recommendation engine so the demo remains reliable.
 
 ## How To Run App
 
 ```bash
 npm install
 npx expo start
+```
+
+Admin credentials:
+
+```text
+username: admin
+password: admin123
+display name: demo_admin
 ```
 
 ## How To Train AI Model
@@ -101,3 +136,15 @@ python train.py --data-dir dataset --epochs 8
 ```bash
 python predict.py --image samples/plant.jpg --model models/plant_health_model.keras
 ```
+
+## What To Upload
+
+Upload this generated ZIP file to the platform's Technical Additions section:
+
+```text
+dist/HydroSenseIA_technical_submission.zip
+```
+
+The ZIP contains the mobile app source code, AI training module, FastAPI backend,
+documentation and technical evidence. It intentionally excludes `node_modules`
+and generated runtime caches.

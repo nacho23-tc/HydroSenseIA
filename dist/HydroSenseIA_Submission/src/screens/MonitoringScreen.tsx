@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Card } from "../components/Card";
 import { Header } from "../components/Header";
@@ -12,13 +13,19 @@ import { t, translateCrop, tx } from "../i18n/translations";
 import { formatDateTime } from "../utils/format";
 
 export function MonitoringScreen() {
-  const { activeCrop, language, liveSimulationEnabled, readings } = useHydroSense();
+  const { activeCrop, language, liveSimulationEnabled, readings, setLiveSimulationEnabled } = useHydroSense();
   const history = historicalReadings;
   const labels = history.map((point) => point.label);
 
+  useEffect(() => {
+    if (!liveSimulationEnabled) {
+      setLiveSimulationEnabled(true);
+    }
+  }, [liveSimulationEnabled, setLiveSimulationEnabled]);
+
   return (
     <Screen>
-      <Header title={tx(language, "Real-time Monitoring")} subtitle={tx(language, "Mock telemetry simulates readings from an ESP32 or Raspberry Pi controller.")} />
+      <Header title={tx(language, "Real-time Monitoring")} subtitle={tx(language, "Live telemetry updates from the HydroSense controller every few seconds.")} />
       <Card style={styles.liveCard}>
         <View>
           <Text style={styles.liveTitle}>{liveSimulationEnabled ? tx(language, "Live simulator running") : tx(language, "Live simulator paused")}</Text>

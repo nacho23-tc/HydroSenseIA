@@ -12,9 +12,9 @@ export const authAccounts: Record<string, AuthAccount> = {
     password: "admin123",
     user: {
       id: "admin",
-      name: "Dr. Rivera",
+      name: "demo_admin",
       role: "Admin",
-      school: "Innovation Hydroponics Lab"
+      school: "HydroSense IA"
     }
   }
 };

@@ -21,9 +21,10 @@ export async function analyzePlantImage(imageUri: string): Promise<AIScanResult>
 async function analyzeWithBackend(imageUri: string): Promise<AIScanResult | null> {
   for (const apiUrl of AI_API_URLS) {
     try {
+      const body = await createPlantImageFormData(imageUri);
       const response = await fetchWithTimeout(`${apiUrl}/ai/analyze-plant`, {
         method: "POST",
-        body: createPlantImageFormData(imageUri)
+        body
       });
 
       if (!response.ok) {
@@ -95,10 +96,17 @@ async function analyzeWithLocalModel(imageUri: string): Promise<AIScanResult> {
   };
 }
 
-function createPlantImageFormData(imageUri: string) {
+async function createPlantImageFormData(imageUri: string) {
   const extension = imageUri.split(".").pop()?.toLowerCase();
   const mimeType = extension === "png" ? "image/png" : "image/jpeg";
   const formData = new FormData();
+
+  if (imageUri.startsWith("blob:") || imageUri.startsWith("data:") || imageUri.startsWith("http")) {
+    const imageResponse = await fetch(imageUri);
+    const imageBlob = await imageResponse.blob();
+    formData.append("file", imageBlob, `hydrosense-plant-scan.${extension || "jpg"}`);
+    return formData;
+  }
 
   formData.append("file", {
     uri: imageUri,

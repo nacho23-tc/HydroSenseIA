@@ -27,10 +27,10 @@ export function PlantScanScreen() {
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [activeStep, setActiveStep] = useState(progressSteps[0]);
-  const [message, setMessage] = useState(tx(language, "Choose or capture a plant photo to run the mock AI analysis."));
+  const [message, setMessage] = useState(tx(language, "Choose or capture a plant photo to run the AI analysis."));
 
   useEffect(() => {
-    setMessage(tx(language, "Choose or capture a plant photo to run the mock AI analysis."));
+    setMessage(tx(language, "Choose or capture a plant photo to run the AI analysis."));
   }, [language]);
 
   async function chooseImage() {
@@ -87,7 +87,15 @@ export function PlantScanScreen() {
     setResult(scan);
     addPlantScan(scan);
     setLoading(false);
-    setMessage(language === "es" ? "Analisis IA completado." : "AI analysis completed.");
+    setMessage(
+      scan.analysisMode === "backend"
+        ? language === "es"
+          ? "Analisis completado desde la API de IA."
+          : "Analysis completed from the AI API."
+        : language === "es"
+          ? "Analisis completado en modo local."
+          : "Analysis completed in local mode."
+    );
   }
 
   return (
@@ -131,6 +139,11 @@ export function PlantScanScreen() {
             <Text style={styles.confidence}>
               {result.confidence}% {tx(language, "confidence")}
             </Text>
+            {result.analysisSource ? (
+              <View style={styles.sourceBadge}>
+                <Text style={styles.sourceText}>{language === "es" ? "Fuente" : "Source"}: {result.analysisSource}</Text>
+              </View>
+            ) : null}
             <Text style={styles.recommendation}>{tx(language, result.recommendation)}</Text>
           </Card>
 
@@ -178,7 +191,8 @@ function translateFactor(language: string, text: string) {
     "No severe spotting": "Sin manchas severas",
     Elevated: "Elevada",
     Moderate: "Moderada",
-    Low: "Baja"
+    Low: "Baja",
+    "On-device simulation model": "Modelo local del dispositivo"
   };
 
   return map[text] ?? text;
@@ -201,6 +215,8 @@ const styles = StyleSheet.create({
   resultLabel: { color: theme.colors.muted, fontSize: 12, fontWeight: "900" },
   resultTitle: { color: theme.colors.secondary, fontSize: 24, fontWeight: "900", marginTop: 4 },
   confidence: { color: theme.colors.primary, fontSize: 15, fontWeight: "900", marginTop: 8 },
+  sourceBadge: { alignSelf: "flex-start", backgroundColor: "#EAF5FC", borderRadius: 8, marginTop: 10, paddingHorizontal: 10, paddingVertical: 7 },
+  sourceText: { color: theme.colors.primary, fontSize: 12, fontWeight: "900" },
   recommendation: { color: theme.colors.text, fontSize: 14, lineHeight: 21, marginTop: 10 },
   factorCard: { marginBottom: theme.spacing.sm },
   factorRow: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },

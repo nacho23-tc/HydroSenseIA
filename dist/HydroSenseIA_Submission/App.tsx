@@ -16,15 +16,22 @@ export default function App() {
     getStoredUser()
       .then((storedUser) => {
         if (storedUser) {
-          setUser(storedUser);
+          const normalizedUser = normalizeUser(storedUser);
+          setUser(normalizedUser);
+          if (normalizedUser.name !== storedUser.name || normalizedUser.school !== storedUser.school) {
+            storeUser(normalizedUser).catch(() => {
+              // Stored session migration should not block app startup.
+            });
+          }
         }
       })
       .finally(() => setHydrating(false));
   }, []);
 
   async function handleLogin(nextUser: User) {
-    setUser(nextUser);
-    await storeUser(nextUser);
+    const normalizedUser = normalizeUser(nextUser);
+    setUser(normalizedUser);
+    await storeUser(normalizedUser);
   }
 
   async function handleLogout() {
@@ -46,6 +53,14 @@ export default function App() {
       {user ? <AppNavigator user={user} onLogout={handleLogout} /> : <AuthNavigator onLogin={handleLogin} />}
     </NavigationContainer>
   );
+}
+
+function normalizeUser(user: User): User {
+  return {
+    ...user,
+    name: "demo_admin",
+    school: "HydroSense IA"
+  };
 }
 
 const styles = StyleSheet.create({

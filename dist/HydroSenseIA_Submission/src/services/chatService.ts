@@ -1,10 +1,31 @@
 import { CropProfile, Recommendation, SensorReading } from "../types";
+import { askOllama } from "./ollamaService";
 
 function getReading(readings: SensorReading[], id: string) {
   return readings.find((reading) => reading.id === id);
 }
 
-export function answerHydroSenseQuestion(question: string, readings: SensorReading[], crop: CropProfile, recommendations: Recommendation[]) {
+export interface ChatAnswer {
+  text: string;
+  source: "Ollama local AI" | "HydroSense recommendation engine";
+}
+
+export async function answerHydroSenseQuestion(question: string, readings: SensorReading[], crop: CropProfile, recommendations: Recommendation[]): Promise<ChatAnswer> {
+  const ollamaAnswer = await askOllama(question, readings, crop, recommendations);
+  if (ollamaAnswer) {
+    return {
+      text: ollamaAnswer.text,
+      source: "Ollama local AI"
+    };
+  }
+
+  return {
+    text: answerWithLocalEngine(question, readings, crop, recommendations),
+    source: "HydroSense recommendation engine"
+  };
+}
+
+function answerWithLocalEngine(question: string, readings: SensorReading[], crop: CropProfile, recommendations: Recommendation[]) {
   const normalized = question.toLowerCase();
   const water = getReading(readings, "water-level");
   const ph = getReading(readings, "ph");
